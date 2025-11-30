@@ -1,0 +1,49 @@
+# Medical RAG System Configuration
+# This file externalizes all scoring weights and profile settings for easy tuning
+
+# Document Reranking Configuration
+reranking:
+  # Composite scoring weights (must sum to 1.0)
+  weights:
+    relevance: 0.70        # 70% - Topical alignment (semantic + keyword)
+    source: 0.30           # 30% - Profile-specific preferences and safety
+
+  # Relevance score composition
+  relevance_composition:
+    keyword_weight: 0.4    # 40% keyword matching
+    semantic_weight: 0.6   # 60% semantic similarity
+
+# User Profile Configurations
+profiles:
+  academic_researcher:
+    profile_type: "academic_researcher"
+    source_weights:
+      pubmed: 1.3        # Highest: peer-reviewed gold standard
+      arxiv: 1.2         # High: cutting-edge but unreviewed
+      clinicaltrials.gov: 1.1  # Good: clinical evidence registry
+
+  health_professional:
+    profile_type: "health_professional"
+    source_weights:
+      pubmed: 1.3        # Highest: evidence-based medicine
+      clinicaltrials.gov: 1.2  # High: treatment evidence
+      medlineplus: 1.1   # Good: clinical + patient education
+      wikipedia: 0.8     # Lower: quick reference only
+
+  general_user:
+    profile_type: "general_user"
+    source_weights:
+      medlineplus: 1.3   # Highest: professionally written for patients
+      wikipedia: 1.0     # Neutral: accessible but less authoritative
+
+# Social Media Processing Configuration
+social_media:
+  whisper_model: "base"     # Whisper model size
+  enable_timestamps: true    # Include timestamp information
+  default_profile: "academic_researcher"  # Profile for claim verification
+  
+# System Defaults
+defaults:
+  max_documents: 5          # Maximum documents to return after reranking
+  default_profile: "general_user"
+  enable_social_media: true

@@ -1,0 +1,26 @@
+# Core RAG system
+langchain==0.3.25
+langchain-community==0.3.24
+langchain-core==0.3.59
+langgraph==0.2.63
+langchain-text-splitters==0.3.8
+
+# LLM providers
+langchain-ollama==0.3.2
+openai==1.78.1
+
+# Observability
+langfuse==2.57.2
+
+# Utilities
+python-dotenv==1.1.0
+beautifulsoup4==4.12.2
+requests==2.32.3
+numpy==1.26.4
+pypdf==5.5.0
+
+# Web search (optional)
+serpapi==0.1.5
+
+# Testing
+pytest==8.3.5
